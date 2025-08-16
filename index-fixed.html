@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Challenge - Fixed Version</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip to main content link for keyboard users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <header class="header" role="banner">
+        <h1>Movie Database - Fixed Version</h1>
+        <button class="nav-menu" 
+                onclick="toggleMenu()" 
+                aria-expanded="false" 
+                aria-controls="navigation"
+                aria-label="Toggle navigation menu">
+            <span aria-hidden="true">☰</span> Menu
+        </button>
+        <nav id="navigation" class="nav-hidden" role="navigation" aria-label="Main navigation">
+            <ul>
+                <li><a href="#home" onclick="goTo('home')">Home</a></li>
+                <li><a href="#movies" onclick="goTo('movies')">Movies</a></li>
+                <li><a href="#contact" onclick="goTo('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        <!-- Good Color Contrast Section -->
+        <section class="hero-section-fixed">
+            <h2 class="hero-title-fixed">Featured Movies</h2>
+            <p class="hero-text-fixed">Discover amazing movies with proper contrast text!</p>
+        </section>
+
+        <!-- Accessible Form -->
+        <section class="form-section">
+            <h2>Movie Search</h2>
+            <form role="search" aria-label="Movie search form">
+                <div class="form-group">
+                    <label for="movie-search" class="visually-hidden">Search movies</label>
+                    <input type="text" 
+                           id="movie-search"
+                           name="movie-search"
+                           placeholder="Search movies..."
+                           aria-label="Search movies">
+                    <button type="button" 
+                            class="search-button" 
+                            onclick="searchMovies()"
+                            aria-label="Search">
+                        <span aria-hidden="true">🔍</span>
+                    </button>
+                </div>
+                
+                <div class="form-group">
+                    <label for="genre-select">Select genre:</label>
+                    <select id="genre-select" name="genre" aria-label="Movie genre">
+                        <option value="">All genres</option>
+                        <option value="action">Action</option>
+                        <option value="comedy">Comedy</option>
+                        <option value="drama">Drama</option>
+                    </select>
+                </div>
+                
+                <!-- Accessible custom dropdown -->
+                <div class="custom-dropdown">
+                    <label for="rating-dropdown" class="dropdown-label">Select Rating:</label>
+                    <button class="dropdown-trigger" 
+                            onclick="toggleDropdown()"
+                            aria-expanded="false"
+                            aria-haspopup="listbox"
+                            aria-controls="rating-dropdown"
+                            id="rating-button">
+                        Select Rating <span aria-hidden="true">▼</span>
+                    </button>
+                    <ul class="dropdown-content" 
+                        id="rating-dropdown" 
+                        role="listbox"
+                        aria-labelledby="rating-button">
+                        <li role="option" tabindex="0" onclick="selectRating('pg')" onkeydown="handleDropdownKeydown(event, 'pg')">PG</li>
+                        <li role="option" tabindex="0" onclick="selectRating('pg13')" onkeydown="handleDropdownKeydown(event, 'pg13')">PG-13</li>
+                        <li role="option" tabindex="0" onclick="selectRating('r')" onkeydown="handleDropdownKeydown(event, 'r')">R</li>
+                    </ul>
+                </div>
+            </form>
+        </section>
+
+        <!-- Accessible Card Grid -->
+        <section class="movies-section">
+            <h2>Popular Movies</h2>
+            <div class="movie-grid" role="region" aria-label="Popular movies">
+                <article class="movie-card" tabindex="0" role="button" onclick="selectMovie('movie1')" onkeydown="handleCardKeydown(event, 'movie1')" aria-label="The Adventure Begins movie card">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80" 
+                         alt="Movie poster for The Adventure Begins">
+                    <div class="movie-info">
+                        <h3 class="movie-title">The Adventure Begins</h3>
+                        <div class="movie-rating" aria-label="Rating: 4 out of 5 stars">
+                            <span aria-hidden="true">★★★★☆</span>
+                            <span class="visually-hidden">4 out of 5 stars</span>
+                        </div>
+                        <p class="movie-description">An exciting adventure movie</p>
+                        <button class="watch-button" onclick="watchMovie('movie1')" aria-label="Watch The Adventure Begins">Watch Now</button>
+                    </div>
+                </article>
+
+                <article class="movie-card" tabindex="0" role="button" onclick="selectMovie('movie2')" onkeydown="handleCardKeydown(event, 'movie2')" aria-label="Comedy Central movie card">
+                    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=300&q=80" 
+                         alt="Movie poster for Comedy Central">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Comedy Central</h3>
+                        <div class="movie-rating" aria-label="Rating: 3 out of 5 stars">
+                            <span aria-hidden="true">★★★☆☆</span>
+                            <span class="visually-hidden">3 out of 5 stars</span>
+                        </div>
+                        <p class="movie-description">A hilarious comedy</p>
+                        <button class="watch-button" onclick="watchMovie('movie2')" aria-label="Watch Comedy Central">Watch Now</button>
+                    </div>
+                </article>
+
+                <article class="movie-card" tabindex="0" role="button" onclick="selectMovie('movie3')" onkeydown="handleCardKeydown(event, 'movie3')" aria-label="Drama Queen movie card">
+                    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=300&q=80" 
+                         alt="Movie poster for Drama Queen">
+                    <div class="movie-info">
+                        <h3 class="movie-title">Drama Queen</h3>
+                        <div class="movie-rating" aria-label="Rating: 5 out of 5 stars">
+                            <span aria-hidden="true">★★★★★</span>
+                            <span class="visually-hidden">5 out of 5 stars</span>
+                        </div>
+                        <p class="movie-description">An emotional drama</p>
+                        <button class="watch-button" onclick="watchMovie('movie3')" aria-label="Watch Drama Queen">Watch Now</button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Accessible Carousel -->
+        <section class="carousel-section">
+            <h2>New Releases</h2>
+            <div class="carousel-container" 
+                 role="region" 
+                 aria-label="New movie releases carousel"
+                 aria-live="polite">
+                <button class="carousel-arrow left" 
+                        onclick="moveCarousel(-1)"
+                        onkeydown="handleArrowKeydown(event, -1)"
+                        aria-label="Previous slide">
+                    <span aria-hidden="true">‹</span>
+                </button>
+                
+                <div class="carousel-track" id="carousel" role="tabpanel">
+                    <div class="carousel-slide active" aria-hidden="false">
+                        <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?auto=format&fit=crop&w=400&q=80" 
+                             alt="Poster for New Movie 1">
+                        <h3>New Movie 1</h3>
+                    </div>
+                    <div class="carousel-slide" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80" 
+                             alt="Poster for New Movie 2">
+                        <h3>New Movie 2</h3>
+                    </div>
+                    <div class="carousel-slide" aria-hidden="true">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80" 
+                             alt="Poster for New Movie 3">
+                        <h3>New Movie 3</h3>
+                    </div>
+                </div>
+                
+                <button class="carousel-arrow right" 
+                        onclick="moveCarousel(1)"
+                        onkeydown="handleArrowKeydown(event, 1)"
+                        aria-label="Next slide">
+                    <span aria-hidden="true">›</span>
+                </button>
+            </div>
+            
+            <!-- Accessible Carousel indicators -->
+            <div class="carousel-indicators" role="tablist" aria-label="Carousel navigation">
+                <button class="indicator active" 
+                        onclick="goToSlide(0)"
+                        onkeydown="handleIndicatorKeydown(event, 0)"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="slide-0"
+                        aria-label="Go to slide 1"></button>
+                <button class="indicator" 
+                        onclick="goToSlide(1)"
+                        onkeydown="handleIndicatorKeydown(event, 1)"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="slide-1"
+                        aria-label="Go to slide 2"></button>
+                <button class="indicator" 
+                        onclick="goToSlide(2)"
+                        onkeydown="handleIndicatorKeydown(event, 2)"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="slide-2"
+                        aria-label="Go to slide 3"></button>
+            </div>
+        </section>
+
+        <!-- Accessible Modal Dialog -->
+        <div id="movie-modal" 
+             class="modal" 
+             role="dialog" 
+             aria-modal="true" 
+             aria-labelledby="modal-title"
+             aria-describedby="modal-description"
+             aria-hidden="true">
+            <div class="modal-content">
+                <button class="close-button" 
+                        onclick="closeModal()"
+                        aria-label="Close dialog">
+                    <span aria-hidden="true">×</span>
+                </button>
+                <h3 id="modal-title">Movie Title</h3>
+                <p id="modal-description">Movie description goes here...</p>
+                <div class="modal-actions">
+                    <button class="btn primary" onclick="playMovie()">Play Movie</button>
+                    <button class="btn secondary" onclick="addToWatchlist()">Add to Watchlist</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Good Color Contrast Alert -->
+        <div class="alert-message-fixed" role="alert" aria-live="assertive">
+            <span class="alert-icon" aria-hidden="true">⚠️</span>
+            <span class="alert-text">This is an important message with proper color contrast!</span>
+        </div>
+
+    </main>
+
+    <footer role="contentinfo">
+        <p>&copy; 2024 Movie Database. All rights reserved.</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#privacy" onclick="showPage('privacy')">Privacy Policy</a>
+            <a href="#terms" onclick="showPage('terms')">Terms of Service</a>
+            <a href="#help" onclick="showPage('help')">Help</a>
+        </nav>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

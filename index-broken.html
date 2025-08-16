@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto de Accesibilidad - Versión con Errores</title>
+    <link rel="stylesheet" href="styles-broken.css">
+</head>
+<body>
+    <div class="header">
+        <h1>Base de Datos de Películas - Versión con Errores</h1>
+        <div class="nav-menu" onclick="toggleMenu()">☰ Menú</div>
+        <div id="navigation" class="nav-hidden">
+            <div onclick="goTo('home')">Inicio</div>
+            <div onclick="goTo('movies')">Películas</div>
+            <div onclick="goTo('contact')">Contacto</div>
+        </div>
+    </div>
+
+    <main>
+        <section class="hero-section">
+            <h2 class="hero-title">Películas Destacadas</h2>
+            <p class="hero-text">¡Descubre películas increíbles con texto de contraste pobre!</p>
+        </section>
+
+        <section class="form-section">
+            <h2>Búsqueda de Películas</h2>
+            <form>
+                <div class="form-group">
+                    <input type="text" placeholder="Buscar películas...">
+                    <div class="search-button" onclick="searchMovies()">🔍</div>
+                </div>
+                
+                <div class="form-group">
+                    <select>
+                        <option value="">Seleccionar género</option>
+                        <option value="action">Acción</option>
+                        <option value="comedy">Comedia</option>
+                        <option value="drama">Drama</option>
+                    </select>
+                </div>
+                
+                <div class="custom-dropdown">
+                    <div class="dropdown-trigger" onclick="toggleDropdown()">Seleccionar Clasificación ▼</div>
+                    <div class="dropdown-content" id="rating-dropdown">
+                        <div onclick="selectRating('pg')">PG</div>
+                        <div onclick="selectRating('pg13')">PG-13</div>
+                        <div onclick="selectRating('r')">R</div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="movies-section">
+            <h2>Películas Populares</h2>
+            <div class="movie-grid">
+                <div class="movie-card" onclick="selectMovie('movie1')">
+                    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80">
+                    <div class="movie-info">
+                        <div class="movie-title">La Aventura Comienza</div>
+                        <div class="movie-rating">★★★★☆</div>
+                        <div class="movie-description">Una emocionante película de aventuras</div>
+                        <div class="watch-button" onclick="watchMovie('movie1')">Ver Ahora</div>
+                    </div>
+                </div>
+
+                <div class="movie-card" onclick="selectMovie('movie2')">
+                    <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=300&q=80">
+                    <div class="movie-info">
+                        <div class="movie-title">Comedia Central</div>
+                        <div class="movie-rating">★★★☆☆</div>
+                        <div class="movie-description">Una comedia hilarante</div>
+                        <div class="watch-button" onclick="watchMovie('movie2')">Ver Ahora</div>
+                    </div>
+                </div>
+
+                <div class="movie-card" onclick="selectMovie('movie3')">
+                    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=300&q=80">
+                    <div class="movie-info">
+                        <div class="movie-title">Reina del Drama</div>
+                        <div class="movie-rating">★★★★★</div>
+                        <div class="movie-description">Un drama emotivo</div>
+                        <div class="watch-button" onclick="watchMovie('movie3')">Ver Ahora</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="carousel-section">
+            <h2>Nuevos Lanzamientos</h2>
+            <div class="carousel-container">
+                <div class="carousel-arrow left" onclick="moveCarousel(-1)">‹</div>
+                <div class="carousel-track" id="carousel">
+                    <div class="carousel-slide active">
+                        <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?auto=format&fit=crop&w=400&q=80">
+                        <h3>Nueva Película 1</h3>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80">
+                        <h3>Nueva Película 2</h3>
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80">
+                        <h3>Nueva Película 3</h3>
+                    </div>
+                </div>
+                <div class="carousel-arrow right" onclick="moveCarousel(1)">›</div>
+            </div>
+            
+            <div class="carousel-indicators">
+                <div class="indicator active" onclick="goToSlide(0)"></div>
+                <div class="indicator" onclick="goToSlide(1)"></div>
+                <div class="indicator" onclick="goToSlide(2)"></div>
+            </div>
+        </section>
+
+        <div id="movie-modal" class="modal">
+            <div class="modal-content">
+                <div class="close-button" onclick="closeModal()">×</div>
+                <h3 id="modal-title">Título de Película</h3>
+                <p id="modal-description">La descripción de la película va aquí...</p>
+                <div class="modal-actions">
+                    <div class="btn primary" onclick="playMovie()">Reproducir Película</div>
+                    <div class="btn secondary" onclick="addToWatchlist()">Agregar a Mi Lista</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert-message">
+            <span class="alert-icon">⚠️</span>
+            ¡Este es un mensaje importante con contraste de color pobre!
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Base de Datos de Películas. Todos los derechos reservados.</p>
+        <div class="footer-links">
+            <span onclick="showPage('privacy')">Política de Privacidad</span>
+            <span onclick="showPage('terms')">Términos de Servicio</span>
+            <span onclick="showPage('help')">Ayuda</span>
+        </div>
+    </footer>
+
+    <script src="script-broken.js"></script>
+</body>
+</html>
